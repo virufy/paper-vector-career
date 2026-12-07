@@ -14,7 +14,7 @@ if (dir.exists(user_lib)) .libPaths(c(user_lib, .libPaths()))
  
 dir.create("output", showWarnings = FALSE)
  
-cat("Generating JME-formatted HTML tables...\n")
+cat("Generating IJTD-formatted HTML tables...\n")
  
 # ── helpers ───────────────────────────────────────────────────────────────────
  
@@ -220,7 +220,7 @@ page_wrap <- function(body_html, title = "Tables — From Volunteer to Vocation"
 </head>
 <body>
   <div class="doc-header">
-    <p class="journal">Journal of Management Education &mdash; Supplementary Tables</p>
+    <p class="journal">International Journal of Training and Development &mdash; Supplementary Tables</p>
     <h1>From Volunteer to Vocation</h1>
     <p class="subtitle">The Career Impact of Skill and Network Development in a Global Tech Nonprofit</p>
   </div>
@@ -438,42 +438,54 @@ TABLE2_HTML <- make_table(
 cat("  Building Table 3: Subgroup drivers...\n")
  
 sub <- read.csv("output/subgroup_analysis_results.csv", stringsAsFactors = FALSE)
- 
+# Bootstrap CIs and adjusted R\u00b2 come from revision_analyses.R (run it before this script)
+sub_ci <- read.csv("output/revision/lmg_by_group_with_ci.csv", stringsAsFactors = FALSE)
+
 groups_order <- c("Role: Tech", "Role: Non-Tech", "Stage: Student", "Stage: Professional")
 group_labels <- c(
   "Role: Tech"          = "Technical Volunteers",
-  "Role: Non-Tech"      = "Non-Technical Volunteers\u2020",
+  "Role: Non-Tech"      = "Non-Technical Volunteers",
   "Stage: Student"      = "Students",
   "Stage: Professional" = "Established Professionals"
 )
- 
+ci_groups <- c(
+  "Role: Tech"          = "Tech (fixed rule)",
+  "Role: Non-Tech"      = "Non-Tech (fixed rule)",
+  "Stage: Student"      = "Student",
+  "Stage: Professional" = "Professional"
+)
+
 t3_body <- lapply(groups_order, function(g) {
   rows <- sub[sub$group == g, ]
   rows <- rows[order(-rows$contribution_pct), ]
   top  <- rows[1, ]
+  ci   <- sub_ci[sub_ci$group == ci_groups[g] & sub_ci$variable == top$variable, ]
   c(
     td(group_labels[g]),
     td(as.character(top$n), class = "c"),
     td(var_labels[top$variable]),
-    td(pct_fmt(top$contribution_pct), class = "c"),
-    td(pct_fmt(100 * top$r_squared), class = "c")
+    td(sprintf("%s [%.1f, %.1f]", pct_fmt(top$contribution_pct), ci$ci_lower, ci$ci_upper), class = "c"),
+    td(sprintf("%s (%s)", pct_fmt(100 * top$r_squared), pct_fmt(100 * ci$adj_r_squared)), class = "c")
   )
 })
- 
+
 TABLE3_HTML <- make_table(
   table_num = "Table 3",
-  title     = "Primary Career Drivers by Subgroup",
+  title     = "Primary Career Drivers by Volunteer Subgroup (Outcome: Job/Promotion Success, q10)",
   header    = c(
     th("Subgroup"),
     th("n", class = "c"),
     th("Primary Career Driver"),
-    th("Contribution to R&sup2;", class = "c"),
-    th("Subgroup R&sup2;", class = "c")
+    th("Contribution to R&sup2; [95% CI]", class = "c"),
+    th("Subgroup R&sup2; (adjusted)", class = "c")
   ),
   body_rows = t3_body,
   note = paste0(
-    "\u2020 Exploratory; n &lt; 30. Results should be interpreted with caution and replicated ",
-    "in larger samples before drawing strong conclusions."
+    "Role type uses a keyword classification in which respondents who selected any technical role ",
+    "were classed as technical. Brackets give 95% bootstrap confidence intervals (1,000 resamples, ",
+    "seed = 42); adjusted R&sup2; in parentheses. In every subgroup, the confidence interval for the ",
+    "difference between the first- and second-ranked predictors included zero. Results should be ",
+    "interpreted with caution and replicated in larger samples."
   )
 )
  
