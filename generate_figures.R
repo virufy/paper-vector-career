@@ -110,8 +110,8 @@ sub <- sub[sub$group %in% c("Role: Tech", "Role: Non-Tech",
                               "Stage: Student", "Stage: Professional"), ]
 
 group_labels <- c(
-  "Role: Tech"          = "Technical\nVolunteers (n=51)",
-  "Role: Non-Tech"      = "Non-Technical\nVolunteers\u2020 (n=27)",
+  "Role: Tech"          = "Technical\nVolunteers (n=39)",
+  "Role: Non-Tech"      = "Non-Technical\nVolunteers (n=39)",
   "Stage: Student"      = "Students\n(n=46)",
   "Stage: Professional" = "Professionals\n(n=32)"
 )

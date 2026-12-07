@@ -294,17 +294,22 @@ cat("✓ Generated: relative_importance_barplot.png\n")
 log_section("STEP 4: DEMOGRAPHIC SUBGROUP ANALYSIS")
 
 # Define demographic stratification criteria
-tech_kw <- "App Dev|Web Dev|ML Engineering|Data Scientist|Cloud|IT|Engineer|Developer"
+# "IT" is matched only as a separate upper-case word (ignore.case would also match the
+# letters "it" in "Grant Writing"); keywords aligned with generate_tables.R
+tech_kw <- "App Dev|Web Dev|ML Engineering|Data Scientist|Cloud|Engineer|Developer|Machine Learning|Data Sci|Cybersecurity|\\bUX\\b|acoustic"
 west_kw <- "United States|USA|Canada|UK|United Kingdom|Japan|Australia|Singapore"
 
 # Assign demographic categories
-df$role_type <- ifelse(grepl(tech_kw, df[[6]], ignore.case = TRUE), "Tech", "Non-Tech")
+df$role_type <- ifelse(grepl(tech_kw, df[[6]], ignore.case = TRUE) | grepl("\\bIT\\b", df[[6]]), "Tech", "Non-Tech")
 df$career_stage <- ifelse(
   grepl("student|undergraduate|master|doctoral|phd|high school", df[[4]], ignore.case = TRUE),
   "Student",
   "Professional"
 )
-df$geography <- ifelse(grepl(west_kw, df[[5]], ignore.case = TRUE), "Global_West", "Global_South")
+# Column 5 is an empty duplicate of the country question; use the last country column,
+# as generate_tables.R does for Table 1
+country_col <- tail(grep("countries of residence", colnames(df), value = TRUE), 1)
+df$geography <- ifelse(grepl(west_kw, df[[country_col]], ignore.case = TRUE), "Global_West", "Global_South")
 
 # Report subgroup counts
 subgroup_counts <- data.frame(
@@ -465,7 +470,7 @@ paper_table2 <- c(q1 = 14.4, q2 = 16.1, q3 = 17.2, q4 = 13.4, q5 = 10.6, q6 = 15
 code_table2 <- setNames(importance$lmg_pct, importance$variable)
 
 # SEM claims
-claim_rows[[length(claim_rows) + 1]] <- add_claim("SEM_CFI", 0.996, fit_idx["cfi.scaled"], 0.005)
+claim_rows[[length(claim_rows) + 1]] <- add_claim("SEM_CFI", 0.994, fit_idx["cfi.scaled"], 0.005)
 claim_rows[[length(claim_rows) + 1]] <- add_claim("SEM_RMSEA", 0.097, fit_idx["rmsea.scaled"], 0.005)
 claim_rows[[length(claim_rows) + 1]] <- add_claim("HC_SC_COMPOSITE_R", 0.865, comp_r, 0.020)
 claim_rows[[length(claim_rows) + 1]] <- add_claim("FULL_SAMPLE_R2", 0.575, model_summary$r.squared, 0.001)
@@ -490,9 +495,9 @@ if (exists("subgroup_df")) {
     subset_row$contribution_pct[1]
   }
 
-  claim_rows[[length(claim_rows) + 1]] <- add_claim("TECH_Q3", 18.4, subgroup_lookup("Role: Tech", "q3"), 0.2)
-  claim_rows[[length(claim_rows) + 1]] <- add_claim("TECH_Q6", 16.4, subgroup_lookup("Role: Tech", "q6"), 0.2)
-  claim_rows[[length(claim_rows) + 1]] <- add_claim("NONTECH_Q1", 21.7, subgroup_lookup("Role: Non-Tech", "q1"), 0.2)
+  claim_rows[[length(claim_rows) + 1]] <- add_claim("TECH_Q1", 24.6, subgroup_lookup("Role: Tech", "q1"), 0.2)
+  claim_rows[[length(claim_rows) + 1]] <- add_claim("TECH_Q6", 15.1, subgroup_lookup("Role: Tech", "q6"), 0.2)
+  claim_rows[[length(claim_rows) + 1]] <- add_claim("NONTECH_Q3", 20.2, subgroup_lookup("Role: Non-Tech", "q3"), 0.2)
   claim_rows[[length(claim_rows) + 1]] <- add_claim("STUDENT_Q3", 23.3, subgroup_lookup("Stage: Student", "q3"), 0.2)
   claim_rows[[length(claim_rows) + 1]] <- add_claim("PROF_Q6", 21.5, subgroup_lookup("Stage: Professional", "q6"), 0.5)
 }
