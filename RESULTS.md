@@ -1,6 +1,6 @@
 # Reproducibility Results
 
-_Generated: 2026-04-23 | N = 78 | Data: ANONYMIZED_
+_Generated: 2026-12-07 | N = 78 | Data: ANONYMIZED_
 
 ## Claim Verification
 
@@ -8,7 +8,7 @@ _Generated: 2026-04-23 | N = 78 | Data: ANONYMIZED_
 
 | Claim | Paper | Reproduced | Status |
 | ----- | ----- | ---------- | ------ |
-| SEM_CFI |  0.996 |  0.994 | ✓ |
+| SEM_CFI |  0.994 |  0.994 | ✓ |
 | SEM_RMSEA |  0.097 |  0.097 | ✓ |
 | HC_SC_COMPOSITE_R |  0.865 |  0.865 | ✓ |
 | FULL_SAMPLE_R2 |  0.575 |  0.575 | ✓ |
@@ -19,9 +19,9 @@ _Generated: 2026-04-23 | N = 78 | Data: ANONYMIZED_
 | TABLE2_q5 | 10.600 | 10.583 | ✓ |
 | TABLE2_q6 | 15.700 | 15.729 | ✓ |
 | TABLE2_q7 | 12.700 | 12.672 | ✓ |
-| TECH_Q3 | 18.400 | 18.359 | ✓ |
-| TECH_Q6 | 16.400 | 16.381 | ✓ |
-| NONTECH_Q1 | 21.700 | 21.697 | ✓ |
+| TECH_Q1 | 24.600 | 24.630 | ✓ |
+| TECH_Q6 | 15.100 | 15.150 | ✓ |
+| NONTECH_Q3 | 20.200 | 20.198 | ✓ |
 | STUDENT_Q3 | 23.300 | 23.327 | ✓ |
 | PROF_Q6 | 21.500 | 21.535 | ✓ |
 

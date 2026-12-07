@@ -17,6 +17,14 @@ Rscript run_analysis.R
 
 Generates `RESULTS.md` with full claim verification, LMG importance table, SEM fit indices, and model diagnostics.
 
+For the additional analyses reported in the revised manuscript (reliability and validity, model comparisons, subgroup confidence intervals, interaction tests):
+
+```bash
+Rscript revision_analyses.R
+```
+
+Results are written to `output/revision/revision_results.txt`.
+
 **R 4.0+ required.** Runtime ~2–5 minutes (1,000 bootstrap iterations).
 
 ---
